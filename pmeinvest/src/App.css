@@ -1,0 +1,104 @@
+/* Reset global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: #0a0f1e;
+  color: #e8e4d9;
+  min-height: 100vh;
+}
+
+/* Container principal */
+.app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Barre de navigation globale */
+.navbar {
+  background: #0a0f1e;
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+  padding: 1rem 2rem;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar a {
+  color: rgba(232,228,217,0.7);
+  text-decoration: none;
+  font-size: 14px;
+  letter-spacing: 1px;
+  font-family: sans-serif;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #c9a96e;
+}
+
+/* Sections principales */
+.main-section {
+  flex: 1;
+  padding: 2rem;
+}
+
+/* Boutons génériques */
+.btn {
+  padding: 10px 20px;
+  font-size: 13px;
+  letter-spacing: 1px;
+  border: none;
+  cursor: pointer;
+  font-family: sans-serif;
+}
+
+.btn-primary {
+  background: #c9a96e;
+  color: #0a0f1e;
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #e8e4d9;
+  border: 0.5px solid rgba(232,228,217,0.4);
+}
+
+/* Footer global */
+.footer {
+  padding: 1rem 2rem;
+  border-top: 0.5px solid rgba(255,255,255,0.08);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer p {
+  font-size: 12px;
+  color: rgba(232,228,217,0.3);
+  font-family: sans-serif;
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  font-size: 12px;
+  color: rgba(232,228,217,0.3);
+  text-decoration: none;
+  font-family: sans-serif;
+}
+
+.footer-links a:hover {
+  color: #c9a96e;
+}

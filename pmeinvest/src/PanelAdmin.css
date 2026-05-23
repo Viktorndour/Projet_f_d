@@ -1,0 +1,447 @@
+/* Structure générale */
+.admin-panel {
+  display: flex;
+  min-height: 100vh;
+  background: #0a0f1e; /* bleu nuit */
+  color: #e8e4d9;
+  font-family: 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 200px;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.sidebar-logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #c9a96e;
+}
+
+.sidebar-logo span {
+  color: #e8e4d9;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+
+.sidebar-menu li {
+  padding: 0.6rem 0;
+  cursor: pointer;
+  color: rgba(232,228,217,0.7);
+}
+
+.sidebar-menu li.active {
+  color: #c9a96e;
+  font-weight: bold;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.user-avatar {
+  background: #c9a96e;
+  color: #111;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 2rem;
+  min-width: 0;
+}
+
+.main-header h1 {
+  color: #c9a96e;
+  margin-bottom: 0.5rem;
+}
+
+.main-header p {
+  color: rgba(232,228,217,0.7);
+}
+
+/* Stats */
+.admin-stats {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.stat-item {
+  background: #111;
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 0.6rem;
+  border-radius: 6px;
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: rgba(232,228,217,0.7);
+}
+
+.stat-value {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #c9a96e;
+}
+
+/* Projets */
+.projects-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.6rem;
+}
+
+.project-card {
+  background: #111;
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 0.6rem;
+  border-radius: 6px;
+}
+
+.project-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.project-sector {
+  color: #c9a96e;
+  font-weight: bold;
+}
+
+.project-badge {
+  padding: 0.15rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: bold;
+}
+
+.project-badge.green {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.project-badge.orange {
+  background: #ef6c00;
+  color: #fff;
+}
+
+.project-badge.red {
+  background: #c62828;
+  color: #fff;
+}
+
+/* Progression */
+.progress-bar {
+  background: rgba(201,169,110,0.2);
+  height: 5px;
+  border-radius: 4px;
+  margin: 0.3rem 0;
+}
+
+.progress {
+  background: #c9a96e;
+  height: 100%;
+  border-radius: 4px;
+}
+
+.progress-label {
+  font-size: 0.75rem;
+  color: rgba(232,228,217,0.7);
+  margin-bottom: 0.3rem;
+}
+
+/* Section documents */
+.project-documents {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.btn-doc {
+  background: #c9a96e;
+  color: #111;
+  font-weight: bold;
+  border: none;
+  border-radius: 4px;
+  padding: 0.3rem 0.5rem; /* plus petit */
+  font-size: 0.7rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-doc:hover {
+  background: #e0c27a;
+  transform: scale(1.05);
+}
+
+.no-doc {
+  font-size: 0.75rem;
+  color: rgba(232,228,217,0.6);
+  font-style: italic;
+}
+
+/* Actions */
+.project-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.3rem;
+}
+
+.btn-validate,
+.btn-reject,
+.btn-delete {
+  flex: 1;
+  padding: 0.3rem 0.5rem; /* réduit encore */
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 4px;
+  font-size: 0.7rem; /* plus petit */
+}
+
+/* Bouton Valider */
+.btn-validate {
+  background: #2e7d32;
+  color: #fff;
+}
+
+.btn-validate:hover {
+  background: #388e3c;
+  transform: scale(1.05);
+}
+
+/* Bouton Rejeter */
+.btn-reject {
+  background: #c62828;
+  color: #fff;
+}
+
+.btn-reject:hover {
+  background: #d32f2f;
+  transform: scale(1.05);
+}
+
+/* Bouton Supprimer */
+.btn-delete {
+  background: #c0392b;
+  color: #fff;
+}
+
+.btn-delete:hover {
+  background: #e74c3c;
+  transform: scale(1.05);
+}
+
+
+.profil-section {
+  max-width: 700px;
+}
+
+.form-profil {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.profil-group {
+  background: #0d1428;
+  border: 0.5px solid rgba(255,255,255,0.1);
+  padding: 1.5rem;
+}
+
+.profil-group-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c9a96e;
+  font-family: sans-serif;
+  margin-bottom: 1.2rem;
+}
+
+.profil-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 1rem;
+}
+
+.profil-field label {
+  font-size: 12px;
+  color: rgba(232,228,217,0.6);
+  font-family: sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.profil-field input {
+  background: rgba(255,255,255,0.05);
+  border: 0.5px solid rgba(255,255,255,0.15);
+  color: #e8e4d9;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-family: sans-serif;
+  outline: none;
+}
+
+.profil-field input:focus {
+  border-color: #c9a96e;
+}
+
+.input-disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.profil-success {
+  background: rgba(93,202,165,0.15);
+  color: #5DCAA5;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-family: sans-serif;
+  border-left: 2px solid #5DCAA5;
+}
+
+.profil-error {
+  background: rgba(226,75,74,0.15);
+  color: #E24B4A;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-family: sans-serif;
+  border-left: 2px solid #E24B4A;
+}
+
+.btn-soumettre {
+  background: #c9a96e;
+  color: #0a0f1e;
+  padding: 12px 24px;
+  border: none;
+  font-size: 13px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  font-family: sans-serif;
+  width: fit-content;
+}
+
+.btn-soumettre:hover {
+  background: #b8965a;
+}
+
+
+
+
+
+
+.investor-card {
+  background: #0d1428;
+  border: 0.5px solid rgba(255,255,255,0.1);
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.investor-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 0.5px solid rgba(255,255,255,0.1);
+}
+
+.investor-avatar {
+  width: 40px;
+  height: 40px;
+  background: rgba(201,169,110,0.2);
+  color: #c9a96e;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-family: sans-serif;
+}
+
+.investor-name {
+  font-size: 15px;
+  color: #e8e4d9;
+  font-family: Georgia, serif;
+}
+
+.investor-email {
+  font-size: 12px;
+  color: rgba(232,228,217,0.5);
+  font-family: sans-serif;
+}
+
+.investor-portefeuille {
+  margin-left: auto;
+  text-align: right;
+}
+
+.investor-section-title {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c9a96e;
+  font-family: sans-serif;
+  margin: 1rem 0 0.5rem;
+}
+
+.kyc-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 0.5px solid rgba(255,255,255,0.05);
+  font-size: 13px;
+  font-family: sans-serif;
+  color: rgba(232,228,217,0.8);
+}
+
+.no-assets {
+  font-size: 13px;
+  color: rgba(232,228,217,0.4);
+  font-family: sans-serif;
+  padding: 1rem 0;
+}
+
+
+/* boutton retour*/
+.btn-retour {
+  background: transparent;
+  border: 0.5px solid rgba(255,255,255,0.2);
+  color: rgba(232,228,217,0.7);
+  padding: 8px 16px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: sans-serif;
+  letter-spacing: 0.5px;
+  margin-bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-retour:hover {
+  border-color: #c9a96e;
+  color: #c9a96e;
+}

@@ -1,0 +1,331 @@
+/* Structure générale */
+.investor-space {
+  display: flex;
+  min-height: 100vh;
+  background: #0a0f1e;
+  color: #e8e4d9;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #111;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1rem;
+}
+
+.sidebar-logo {
+  font-size: 1.4rem;
+  font-weight: bold;
+  color: #c9a96e;
+}
+
+.sidebar-logo span {
+  color: #e8e4d9;
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+
+.sidebar-menu li {
+  padding: 0.6rem 0;
+  cursor: pointer;
+  color: rgba(232,228,217,0.7);
+}
+
+.sidebar-menu li.active {
+  color: #c9a96e;
+  font-weight: bold;
+}
+
+.sidebar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.user-avatar {
+  background: #c9a96e;
+  color: #111;
+  font-weight: bold;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 2rem;
+}
+
+.main-header h1 {
+  color: #c9a96e;
+  margin-bottom: 0.5rem;
+}
+
+.main-header p {
+  color: rgba(232,228,217,0.7);
+}
+
+/* Onglets */
+.tabs {
+  display: flex;
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.tabs button {
+  background: #111;
+  border: 1px solid rgba(201,169,110,0.3);
+  color: rgba(232,228,217,0.7);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.tabs button.active {
+  background: #c9a96e;
+  color: #111;
+}
+
+/* Portefeuille */
+.portfolio-assets {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.asset-card {
+  background: #111;
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 1rem;
+  border-radius: 6px;
+}
+
+.asset-card h3 {
+  margin: 0.5rem 0;
+  color: #e8e4d9;
+}
+
+.asset-card p {
+  font-size: 0.9rem;
+  color: rgba(232,228,217,0.8);
+}
+
+/* Transactions */
+.transactions-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #111;
+  border: 1px solid rgba(201,169,110,0.3);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.transactions-table th,
+.transactions-table td {
+  padding: 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(201,169,110,0.2);
+}
+
+.transactions-table th {
+  background: #222;
+  color: #c9a96e;
+}
+
+.transactions-table tr:hover {
+  background: rgba(201,169,110,0.1);
+}
+
+/* Documents KYC */
+.kyc-docs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.doc-item {
+  background: #111;
+  border: 1px solid rgba(201,169,110,0.3);
+  padding: 0.8rem;
+  border-radius: 6px;
+  color: rgba(232,228,217,0.9);
+}
+
+.btn-upload {
+  margin-top: 1rem;
+  background: #c9a96e;
+  color: #111;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+.btn-annuler {
+  background: rgba(226,75,74,0.15);
+  color: #E24B4A;
+  border: 0.5px solid #E24B4A;
+  padding: 5px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: sans-serif;
+}
+
+.btn-annuler:hover {
+  background: rgba(226,75,74,0.3);
+}
+
+.no-assets {
+  font-size: 14px;
+  color: rgba(232,228,217,0.5);
+  font-family: sans-serif;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.loading {
+  font-size: 14px;
+  color: rgba(232,228,217,0.5);
+  font-family: sans-serif;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+
+
+/* revente de token*/
+
+
+.revente-modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.revente-modal-content {
+  background: #0d1428;
+  border: 0.5px solid rgba(201,169,110,0.3);
+  padding: 2rem;
+  width: 400px;
+  max-width: 90%;
+}
+
+.revente-modal-content h3 {
+  font-size: 18px;
+  color: #e8e4d9;
+  margin-bottom: 1rem;
+  font-family: Georgia, serif;
+  font-weight: 400;
+}
+
+.revente-modal-content p {
+  font-size: 13px;
+  color: rgba(232,228,217,0.6);
+  font-family: sans-serif;
+  margin-bottom: 1rem;
+}
+
+.btn-revendre {
+  width: 100%;
+  background: rgba(201,169,110,0.15);
+  color: #c9a96e;
+  border: 0.5px solid #c9a96e;
+  padding: 10px;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: sans-serif;
+  margin-top: 1rem;
+}
+
+.btn-revendre:hover {
+  background: rgba(201,169,110,0.3);
+}
+
+.kyc-info-banner {
+  background: rgba(201,169,110,0.08);
+  border: 0.5px solid rgba(201,169,110,0.2);
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.5rem;
+  font-size: 13px;
+  color: rgba(232,228,217,0.7);
+  font-family: sans-serif;
+}
+
+.kyc-progress {
+  margin-bottom: 2rem;
+}
+
+.kyc-progress-label {
+  font-size: 12px;
+  color: rgba(232,228,217,0.6);
+  font-family: sans-serif;
+  margin-bottom: 8px;
+}
+
+.kyc-progress-bar {
+  background: rgba(255,255,255,0.05);
+  height: 6px;
+  border-radius: 3px;
+}
+
+.kyc-progress-fill {
+  background: #c9a96e;
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.3s ease;
+}
+
+.kyc-documents-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.kyc-document-card {
+  background: #0d1428;
+  border: 0.5px solid rgba(255,255,255,0.1);
+  padding: 1.5rem;
+}
+
+.kyc-doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.kyc-doc-title {
+  font-size: 14px;
+  color: #e8e4d9;
+  font-family: Georgia, serif;
+  margin-bottom: 4px;
+}
+
+.kyc-doc-desc {
+  font-size: 12px;
+  color: rgba(232,228,217,0.5);
+  font-family: sans-serif;
+}
+
+
+/* boutton retour */
