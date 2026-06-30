@@ -34,6 +34,42 @@ router.put("/me", auth, async (req, res) => {
   }
 });
 
+// ✅ POST : retrait vers Orange Money ou Wave
+router.post("/retrait", auth, roleCheck("Investisseur"), async (req, res) => {
+  try {
+    const { montant, modePaiement, telephone } = req.body;
+
+    // Validations
+    if (!montant || montant <= 0) {
+      return res.status(400).json({ message: "Montant invalide." });
+    }
+    if (!modePaiement || !["Orange Money", "Wave"].includes(modePaiement)) {
+      return res.status(400).json({ message: "Mode de paiement invalide." });
+    }
+    if (!telephone || telephone.replace(/\s/g, "").length < 9) {
+      return res.status(400).json({ message: "Numéro de téléphone invalide." });
+    }
+
+    const user = await User.findById(req.user.id);
+    if (!user) return res.status(404).json({ message: "Utilisateur non trouvé." });
+
+    if (user.solde < montant) {
+      return res.status(400).json({ message: "Solde insuffisant pour effectuer ce retrait." });
+    }
+
+    // Déduire le montant du solde
+    user.solde -= montant;
+    await user.save();
+
+    res.status(200).json({
+      message: `Retrait de ${Number(montant).toLocaleString()} FCFA via ${modePaiement} effectué avec succès.`,
+      solde: user.solde
+    });
+  } catch (err) {
+    res.status(500).json({ message: "Erreur serveur", error: err.message });
+  }
+});
+
 // ✅ GET : compter les investisseurs actifs (accessible à tous)
 router.get("/stats/count", auth, async (req, res) => {
   try {

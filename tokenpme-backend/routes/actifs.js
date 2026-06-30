@@ -2,6 +2,7 @@ const express = require("express");
 const multer = require("multer");
 const Actif = require("../models/Actif");
 const Transaction = require("../models/Transaction");
+const User = require("../models/User");
 const { auth, roleCheck } = require("../middleware/auth"); 
 const router = express.Router();
 
@@ -78,11 +79,10 @@ router.get("/mes-actifs", auth, roleCheck("PME"), async (req, res) => {
    ROUTES INVESTISSEUR
 ============================ */
 
-// ✅ Récupérer tous les actifs validés (Investisseur et Admin)
+// ✅ Récupérer tous les actifs validés
 router.get("/", auth, async (req, res) => {
   try {
     let actifs;
-
     if (req.user.role === "PME") {
       actifs = await Actif.find({ owner: req.user.id })
         .populate("owner", "nom email");
@@ -90,7 +90,6 @@ router.get("/", auth, async (req, res) => {
       actifs = await Actif.find({ status: "Validé" })
         .populate("owner", "nom email");
     }
-
     res.json(actifs);
   } catch (err) {
     res.status(500).json({ error: "Erreur récupération actifs" });
@@ -143,7 +142,7 @@ router.post("/:id/acheter", auth, roleCheck("Investisseur"), async (req, res) =>
   }
 });
 
-// ✅ Revendre des tokens d'un actif (Investisseur)
+// ✅ Revendre des tokens — crédite automatiquement le solde de l'investisseur
 router.post("/:id/revendre", auth, roleCheck("Investisseur"), async (req, res) => {
   try {
     const actif = await Actif.findById(req.params.id);
@@ -152,9 +151,16 @@ router.post("/:id/revendre", auth, roleCheck("Investisseur"), async (req, res) =
     const quantite = req.body.quantite || 1;
     const montant = Number(actif.valeur) * quantite;
 
+    // ✅ Remettre les tokens dans l'actif
     actif.tokens += quantite;
+
+    // ✅ Recalculer la progression
+    const tokensInitiaux = actif.tokensInitiaux || actif.tokens;
+    actif.progress = Math.round(((tokensInitiaux - actif.tokens) / tokensInitiaux) * 100);
+
     await actif.save();
 
+    // ✅ Créer la transaction de vente
     const transaction = new Transaction({
       actif: actif._id,
       investisseur: req.user.id,
@@ -165,11 +171,19 @@ router.post("/:id/revendre", auth, roleCheck("Investisseur"), async (req, res) =
     });
     await transaction.save();
 
+    // ✅ Créditer le solde de l'investisseur automatiquement
+    const investisseur = await User.findById(req.user.id);
+    if (!investisseur) return res.status(404).json({ message: "Investisseur introuvable" });
+
+    investisseur.solde = (investisseur.solde || 0) + montant;
+    await investisseur.save();
+
     res.status(201).json({ 
-      message: "Revente effectuée avec succès", 
+      message: `Revente effectuée avec succès. ${Number(montant).toLocaleString()} FCFA crédités sur votre solde.`, 
       montant, 
       transaction,
-      tokensDisponibles: actif.tokens
+      tokensDisponibles: actif.tokens,
+      nouveauSolde: investisseur.solde
     });
   } catch (err) {
     res.status(500).json({ error: "Erreur lors de la revente", details: err.message });

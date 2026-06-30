@@ -16,6 +16,13 @@ function Marketplace() {
   const [achatMessage, setAchatMessage] = useState("");
   const [achatError, setAchatError] = useState("");
 
+  // ── Modal paiement ──
+  const [showModal, setShowModal] = useState(false);
+  const [selectedActif, setSelectedActif] = useState(null);
+  const [modePaiement, setModePaiement] = useState("");
+  const [telephone, setTelephone] = useState("");
+  const [paiementStep, setPaiementStep] = useState("choix"); // choix | form | loading | success | error
+
   const token = localStorage.getItem("token");
 
   const fetchUserInfo = useCallback(async () => {
@@ -76,23 +83,62 @@ function Marketplace() {
     return () => clearInterval(interval);
   }, [fetchUserInfo, fetchActifs, fetchInvestisseursActifs]);
 
-  const handleAcheter = async (actif) => {
+  // ── Ouvrir le modal (seulement Investisseur) ──
+  const handleAcheter = (actif) => {
     setAchatMessage("");
     setAchatError("");
+
+    if (userInfo.role !== "Investisseur") {
+      setAchatError("⛔ Seuls les investisseurs peuvent acheter des actifs.");
+      return;
+    }
+
+    setSelectedActif(actif);
+    setModePaiement("");
+    setTelephone("");
+    setPaiementStep("choix");
+    setShowModal(true);
+  };
+
+  // ── Confirmer le paiement simulé puis appel API réel ──
+  const handleConfirmerPaiement = async () => {
+    if (!telephone || telephone.replace(/\s/g, "").length < 9) {
+      alert("Veuillez entrer un numéro de téléphone valide (9 chiffres minimum).");
+      return;
+    }
+
+    setPaiementStep("loading");
+
+    // Simulation délai réseau opérateur (2.5 secondes)
+    await new Promise(resolve => setTimeout(resolve, 2500));
+
     try {
+      // Appel API réel après simulation paiement
       const res = await axios.post(
-        `http://localhost:5000/actifs/${actif._id}/acheter`,
+        `http://localhost:5000/actifs/${selectedActif._id}/acheter`,
         { quantite: 1 },
         { headers: { Authorization: `Bearer ${token}` } }
       );
+
       if (res.status === 200 || res.status === 201) {
-        setAchatMessage(`✅ Achat réussi pour "${actif.nom}" !`);
+        setPaiementStep("success");
+        setAchatMessage(`✅ Paiement ${modePaiement} confirmé pour "${selectedActif.nom}" !`);
         await fetchActifs();
       }
     } catch (err) {
       console.error("Erreur achat :", err);
-      setAchatError(err.response?.data?.message || `❌ Erreur lors de l'achat de "${actif.nom}".`);
+      setPaiementStep("error");
+      setAchatError(err.response?.data?.message || `❌ Erreur lors de l'achat de "${selectedActif.nom}".`);
     }
+  };
+
+  // ── Fermer le modal ──
+  const handleFermerModal = () => {
+    setShowModal(false);
+    setSelectedActif(null);
+    setModePaiement("");
+    setTelephone("");
+    setPaiementStep("choix");
   };
 
   const filteredAssets = filter === "Tous" ? assets : assets.filter(asset => asset.secteur === filter);
@@ -135,7 +181,6 @@ function Marketplace() {
       <main className="main">
         <div className="main-header">
           <div>
-            {/* ✅ Bouton retour */}
             <button className="btn-retour" onClick={() => navigate(-1)}>← Retour</button>
             <h1>Marketplace</h1>
             <p>Explorez et investissez dans des actifs tokenisés</p>
@@ -209,7 +254,7 @@ function Marketplace() {
                   </div>
                 </div>
                 <div className="progress-bar">
-                  <div className="progress" style={{width: (asset.progress || 0) + '%'}}></div>
+                  <div className="progress" style={{ width: (asset.progress || 0) + '%' }}></div>
                 </div>
                 <div className="progress-label">{asset.progress || 0}% financé</div>
                 <button
@@ -225,6 +270,128 @@ function Marketplace() {
           </div>
         )}
       </main>
+
+      {/* ══════════════════════════════
+          MODAL PAIEMENT
+      ══════════════════════════════ */}
+      {showModal && (
+        <div className="modal-overlay" onClick={handleFermerModal}>
+          <div className="modal-box" onClick={(e) => e.stopPropagation()}>
+            <button className="modal-close" onClick={handleFermerModal}>✕</button>
+
+            {/* ÉTAPE 1 — Choix du mode de paiement */}
+            {paiementStep === "choix" && (
+              <>
+                <div className="modal-header">
+                  <div className="modal-icon">💳</div>
+                  <h2>Mode de paiement</h2>
+                  <p className="modal-actif-name">{selectedActif?.nom}</p>
+                  <p className="modal-montant">
+                    Montant : <strong>{Number(selectedActif?.valeur).toLocaleString()} FCFA</strong>
+                  </p>
+                </div>
+                <p className="modal-label">Choisissez votre opérateur</p>
+                <div className="modal-modes">
+                  <button
+                    className="mode-btn orange"
+                    onClick={() => { setModePaiement("Orange Money"); setPaiementStep("form"); }}
+                  >
+                    <span className="mode-logo">🟠</span>
+                    <span className="mode-name">Orange Money</span>
+                    <span className="mode-desc">Paiement mobile Orange</span>
+                  </button>
+                  <button
+                    className="mode-btn wave"
+                    onClick={() => { setModePaiement("Wave"); setPaiementStep("form"); }}
+                  >
+                    <span className="mode-logo">🔵</span>
+                    <span className="mode-name">Wave</span>
+                    <span className="mode-desc">Paiement mobile Wave</span>
+                  </button>
+                </div>
+              </>
+            )}
+
+            {/* ÉTAPE 2 — Formulaire numéro */}
+            {paiementStep === "form" && (
+              <>
+                <div className="modal-header">
+                  <div className="mode-badge">
+                    {modePaiement === "Orange Money" ? "🟠" : "🔵"} {modePaiement}
+                  </div>
+                  <h2>Confirmer le paiement</h2>
+                  <p className="modal-actif-name">{selectedActif?.nom}</p>
+                  <p className="modal-montant">
+                    Montant : <strong>{Number(selectedActif?.valeur).toLocaleString()} FCFA</strong>
+                  </p>
+                </div>
+                <div className="modal-form">
+                  <label className="modal-label">Numéro de téléphone {modePaiement}</label>
+                  <input
+                    type="tel"
+                    placeholder={modePaiement === "Orange Money" ? "Ex: 77 123 45 67" : "Ex: 70 123 45 67"}
+                    value={telephone}
+                    onChange={(e) => setTelephone(e.target.value)}
+                    className="modal-input"
+                    maxLength={14}
+                  />
+                  <p className="modal-hint">
+                    Un code de confirmation vous sera envoyé sur ce numéro (simulation)
+                  </p>
+                </div>
+                <div className="modal-actions">
+                  <button className="btn-retour-modal" onClick={() => setPaiementStep("choix")}>
+                    ← Retour
+                  </button>
+                  <button className="btn-confirmer" onClick={handleConfirmerPaiement}>
+                    Payer maintenant
+                  </button>
+                </div>
+              </>
+            )}
+
+            {/* ÉTAPE 3 — Chargement */}
+            {paiementStep === "loading" && (
+              <div className="modal-loading">
+                <div className="spinner"></div>
+                <h3>Traitement en cours...</h3>
+                <p>Connexion à {modePaiement}</p>
+                <p className="modal-hint">Veuillez patienter</p>
+              </div>
+            )}
+
+            {/* ÉTAPE 4 — Succès */}
+            {paiementStep === "success" && (
+              <div className="modal-result success">
+                <div className="result-icon">✅</div>
+                <h3>Paiement réussi !</h3>
+                <p>Votre investissement dans <strong>{selectedActif?.nom}</strong> est confirmé.</p>
+                <p className="modal-hint">via {modePaiement} — {telephone}</p>
+                <button className="btn-confirmer" onClick={handleFermerModal}>
+                  Fermer
+                </button>
+              </div>
+            )}
+
+            {/* ÉTAPE 4 — Erreur */}
+            {paiementStep === "error" && (
+              <div className="modal-result error">
+                <div className="result-icon">❌</div>
+                <h3>Paiement échoué</h3>
+                <p>Une erreur est survenue lors du traitement.</p>
+                <div className="modal-actions">
+                  <button className="btn-retour-modal" onClick={handleFermerModal}>Annuler</button>
+                  <button className="btn-confirmer" onClick={() => setPaiementStep("form")}>
+                    Réessayer
+                  </button>
+                </div>
+              </div>
+            )}
+
+          </div>
+        </div>
+      )}
+
     </div>
   );
 }

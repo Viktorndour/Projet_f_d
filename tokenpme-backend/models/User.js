@@ -41,6 +41,11 @@ const userSchema = new mongoose.Schema({
     type: String,
     trim: true,
     default: ""
+  },
+  // ✅ Solde du portefeuille investisseur
+  solde: {
+    type: Number,
+    default: 0
   }
 }, {
   timestamps: true
